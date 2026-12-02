@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическое занятие 5.4 - Все задания</title>
+    <style>
+        /* Общие стили для всей страницы */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #1a1a1a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Сетка для карточек */
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* --- ЗАДАНИЕ 1: Счётчик кликов --- */
+        .counter-card {
+            max-width: 320px;
+            width: 100%;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .counter-display {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #333333;
+            transition: color 0.2s ease;
+        }
+        .counter-positive { color: #137333; }
+        .counter-negative { color: #cc0000; }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn-primary { background: #0066cc; color: #fff; }
+        .btn-secondary { background: #555555; color: #fff; }
+        .btn-reset { background: #e0e0e0; color: #222; }
+
+        /* --- ЗАДАНИЕ 2: Темная тема --- */
+        .theme-box {
+            padding: 30px;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+            color: #1a1a1a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .theme-button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #0066cc;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* --- ЗАДАНИЕ 3: Конвертер температур --- */
+        .converter-card {
+            max-width: 320px;
+            width: 100%;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            box-sizing: border-box;
+            color: #1a1a1a;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        .input-row {
+            margin-bottom: 14px;
+        }
+        .input-row label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .input-row input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+        .hint-text {
+            font-size: 13px;
+            color: #666;
+            margin: 8px 0 0 0;
+            transition: color 0.3s ease;
+        }
+
+        /* --- ЗАДАНИЕ 4: To-Do List --- */
+        .todo-wrapper {
+            max-width: 380px;
+            width: 100%;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            box-sizing: border-box;
+            color: #1a1a1a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .input-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .input-bar input {
+            flex-grow: 1;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .input-bar button {
+            padding: 8px 14px;
+            background: #0070f3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .task-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .task-items li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+        .delete-btn {
+            background: #ff4d4f;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* ========================================== */
+        /* ГЛОБАЛЬНЫЕ СТИЛИ ТЕМНОЙ ТЕМЫ               */
+        /* ========================================== */
+        
+        /* 1. Фон всей страницы */
+        body.dark-mode {
+            background-color: #1e1e24;
+            color: #f0f0f0;
+        }
+
+        /* 2. Все карточки становятся темными, текст белым */
+        body.dark-mode .counter-card,
+        body.dark-mode .theme-box,
+        body.dark-mode .converter-card,
+        body.dark-mode .todo-wrapper {
+            background: #2b2b36;
+            color: #ffffff;
+            border-color: #444; /* Для конвертера, у которого есть рамка */
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 3. Счетчик: делаем цифру белой (и ярче цвета плюс/минус) */
+        body.dark-mode .counter-display {
+            color: #ffffff;
+        }
+        body.dark-mode .counter-display.counter-positive { color: #4ade80; }
+        body.dark-mode .counter-display.counter-negative { color: #f87171; }
+
+        /* 4. Поля ввода: темный фон, белый текст и ТЕМНЫЕ СТРЕЛОЧКИ */
+        body.dark-mode .input-row input,
+        body.dark-mode .input-bar input {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid #555;
+            color-scheme: dark; /* <--- Эта магия делает стрелочки темными */
+        }
+
+        /* 5. Мелкие детали (подсказки, разделители в списке дел) */
+        body.dark-mode .hint-text {
+            color: #a0a0a0; 
+        }
+        body.dark-mode .task-items li {
+            border-bottom: 1px solid #444;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center;">Практическая работа: JavaScript и DOM</h1>
+
+    <div class="grid-container">
+        
+        <!-- ЗАДАНИЕ 1. Счётчик кликов -->
+        <div class="counter-card">
+            <h2>Счётчик кликов</h2>
+            <div id="countValue" class="counter-display">0</div>
+            <div class="btn-group">
+                <button id="decBtn" class="btn btn-secondary">-1</button>
+                <button id="resetBtn" class="btn btn-reset">Сброс</button>
+                <button id="incBtn" class="btn btn-primary">+1</button>
+            </div>
+        </div>
+
+        <!-- ЗАДАНИЕ 2. Переключатель тем -->
+        <div class="theme-box">
+            <h3 id="themeTitle">Светлая тема активна</h3>
+            <p>Нажмите на кнопку ниже, чтобы переключить цветовую схему страницы.</p>
+            <button id="themeToggleBtn" class="theme-button">Включить тёмную тему</button>
+        </div>
+
+        <!-- ЗАДАНИЕ 3. Конвертер температур -->
+        <div class="converter-card">
+            <h3>Конвертер градусов</h3>
+            <div class="input-row">
+                <label for="celsiusInput">°C (Цельсий):</label>
+                <input type="number" id="celsiusInput" placeholder="0">
+            </div>
+            <div class="input-row">
+                <label for="fahrenheitInput">°F (Фаренгейт):</label>
+                <input type="number" id="fahrenheitInput" placeholder="32">
+            </div>
+            <p id="calcNote" class="hint-text">Введите значение в любое поле</p>
+        </div>
+
+        <!-- ЗАДАНИЕ 4. Список дел (To-Do List) -->
+        <div class="todo-wrapper">
+            <h3>Список задач</h3>
+            <div class="input-bar">
+                <input type="text" id="taskInput" placeholder="Новая задача...">
+                <button id="addTaskBtn">Добавить</button>
+            </div>
+            <ul id="taskList" class="task-items"></ul>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // ЗАДАНИЕ 1: Логика счётчика
+        // ==========================================
+        const countDisplay = document.getElementById('countValue');
+        const decButton = document.getElementById('decBtn');
+        const resetButton = document.getElementById('resetBtn');
+        const incButton = document.getElementById('incBtn');
+        
+        let counter = 0;
+
+        function updateView() {
+            countDisplay.textContent = counter;
+            countDisplay.classList.remove('counter-positive', 'counter-negative');
+            if (counter > 0) {
+                countDisplay.classList.add('counter-positive');
+            } else if (counter < 0) {
+                countDisplay.classList.add('counter-negative');
+            }
+        }
+
+        incButton.addEventListener('click', () => { counter += 1; updateView(); });
+        decButton.addEventListener('click', () => { counter -= 1; updateView(); });
+        resetButton.addEventListener('click', () => { counter = 0; updateView(); });
+
+
+        // ==========================================
+        // ЗАДАНИЕ 2: Логика переключения тем
+        // ==========================================
+        const toggleBtn = document.getElementById('themeToggleBtn');
+        const themeTitle = document.getElementById('themeTitle');
+
+        toggleBtn.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-mode');
+            if (isDark) {
+                toggleBtn.textContent = 'Включить светлую тему';
+                themeTitle.textContent = 'Тёмная тема активна';
+            } else {
+                toggleBtn.textContent = 'Включить тёмную тему';
+                themeTitle.textContent = 'Светлая тема активна';
+            }
+        });
+
+
+        // ==========================================
+        // ЗАДАНИЕ 3: Логика конвертера температур
+        // ==========================================
+        const celsius = document.getElementById('celsiusInput');
+        const fahrenheit = document.getElementById('fahrenheitInput');
+
+        celsius.addEventListener('input', () => {
+            const val = parseFloat(celsius.value);
+            if (isNaN(val)) {
+                fahrenheit.value = "";
+                return;
+            }
+            const result = val * 1.8 + 32;
+            fahrenheit.value = result.toFixed(1);
+        });
+
+        fahrenheit.addEventListener('input', () => {
+            const val = parseFloat(fahrenheit.value);
+            if (isNaN(val)) {
+                celsius.value = "";
+                return;
+            }
+            const result = (val - 32) / 1.8;
+            celsius.value = result.toFixed(1);
+        });
+
+
+        // ==========================================
+        // ЗАДАНИЕ 4: Логика To-Do List
+        // ==========================================
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (text === "") return;
+
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            span.textContent = text;
+
+            const delBtn = document.createElement('button');
+            delBtn.textContent = 'Удалить';
+            delBtn.className = 'delete-btn';
+
+            delBtn.addEventListener('click', () => {
+                li.remove();
+            });
+
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+            taskInput.focus();
+        }
+
+        addTaskBtn.addEventListener('click', addTask);
+
+        taskInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                addTask();
+            }
+        });
+    </script>
+</body>
+</html>
